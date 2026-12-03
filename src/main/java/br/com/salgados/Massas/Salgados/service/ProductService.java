@@ -26,10 +26,32 @@ public class ProductService {
         return productRepository.save(product);
     }
 
+    public Optional<Product> update(Long productId, Product updateProduct) {
+        Optional<Product> optProduct = productRepository.findById(productId);
+
+        if (optProduct.isPresent()) {
+            Product product = optProduct.get();
+
+            Category category = findCategory(updateProduct.getCategory());
+            Filling filling = findFilling(updateProduct.getFilling());
+
+            product.setName(updateProduct.getName());
+            product.setPrice(updateProduct.getPrice());
+            product.setDescription(updateProduct.getDescription());
+
+            product.setCategory(category);
+            product.setFilling(filling);
+
+            return Optional.of(productRepository.save(product));
+        }
+
+        return Optional.empty();
+    }
     public List<Product> findAll() {
         return productRepository.findAll();
     }
-    public Optional<Product> findById(Long id){
+
+    public Optional<Product> findById(Long id) {
         return productRepository.findById(id);
     }
 
@@ -51,6 +73,13 @@ public class ProductService {
         return fillingService.findyById(filling.getId())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.BAD_REQUEST, "Recheio não encontrado"));
+    }
+
+    public List<Product> findByCategory(Long categoryId) {
+        return productRepository.findByCategory_Id(categoryId);
+    }
+    public void delete(Long productId){
+        productRepository.deleteById(productId);
     }
 
 
