@@ -12,7 +12,7 @@ public class UserMapper {
         return User.builder()
                 .name(userRequest.name())
                 .email(userRequest.email())
-                .password(userRequest.email())
+                .password(userRequest.password())
                 .build();
     }
 

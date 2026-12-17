@@ -17,3 +17,11 @@ spring:
 
   flyway:
     enabled: true
+
+massal:
+  security:
+    secret: "palavra-secreta"
+
+logging:
+  level:
+    org.springframework.security: TRACE
